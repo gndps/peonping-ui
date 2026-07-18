@@ -5,7 +5,7 @@ class PeonpingUi < Formula
   desc "Local web UI to browse, mix, edit and install OpenPeon (peon-ping) sound packs"
   homepage "https://github.com/gndps/peonping-ui"
   url "https://github.com/gndps/peonping-ui/archive/refs/tags/v0.1.0.tar.gz"
-  sha256 "REPLACE_WITH_SHA256"
+  sha256 "e7b1175a27565768e4cf8a2a5f3b4c004546625d3cd4d279d02cd474bce09486"
   license "MIT"
 
   depends_on "node"

@@ -81,6 +81,19 @@ npm run build
 npm start
 ```
 
+## Releasing (maintainer)
+
+Requires SSH write access to `gndps/homebrew-tap` (no CI secret needed):
+
+```bash
+just bump          # patch: bumps package.json, tags vX.Y.Z, pushes, updates the tap
+just bump-minor    # minor bump
+just release       # re-publish the current version's formula only
+```
+
+`just bump` runs `packaging/release.sh`, which hashes the GitHub source tarball and
+pushes a rendered `Formula/peonping-ui.rb` to the tap.
+
 ## How it works
 
 - **Runtime state** (active pack, volume, install/remove from registry) goes through the
