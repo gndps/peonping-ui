@@ -1,0 +1,33 @@
+{
+  "name": "peonping-ui",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Local web frontend for browsing, mixing, editing and installing OpenPeon (peon-ping) sound packs.",
+  "license": "MIT",
+  "homepage": "https://github.com/gndps/peonping-ui",
+  "repository": { "type": "git", "url": "git+https://github.com/gndps/peonping-ui.git" },
+  "bin": { "peonping-ui": "build/index.js" },
+  "scripts": {
+    "dev": "vite dev",
+    "build": "vite build",
+    "preview": "PORT=47653 node build",
+    "start": "PORT=47653 node build",
+    "check": "svelte-kit sync && svelte-check --tsconfig ./tsconfig.json"
+  },
+  "devDependencies": {
+    "@sveltejs/adapter-node": "^5.2.12",
+    "@sveltejs/kit": "^2.20.0",
+    "@sveltejs/vite-plugin-svelte": "^5.0.3",
+    "@types/node": "^22.20.1",
+    "svelte": "^5.20.0",
+    "svelte-check": "^4.1.4",
+    "typescript": "^5.7.3",
+    "vite": "^6.0.11"
+  },
+  "dependencies": {
+    "@fortawesome/fontawesome-free": "^6.7.2",
+    "svelte-dnd-action": "^0.9.61",
+    "wavesurfer.js": "^7.9.1"
+  }
+}

@@ -1,0 +1,13 @@
+node_modules/
+/build/
+/.svelte-kit/
+/dist/
+.DS_Store
+.env
+.env.*
+!.env.example
+*.log
+.peon-snap.txt
+.snap.txt
+.remember/
+vite.config.ts.timestamp-*
