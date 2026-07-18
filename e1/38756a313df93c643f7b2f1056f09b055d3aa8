@@ -1,0 +1,175 @@
+package-lock.json
+  s_fee422423eb3da::t_924c045db8b713 1-1966
+.github/workflows/release.yml
+  s_fee422423eb3da::t_35ee19a32f6c04 1-61
+.gitignore
+  s_fee422423eb3da::t_6f462454509136 1-13
+Formula/peonping-ui.rb
+  s_fee422423eb3da::t_46c02346e963ab 1-51
+LICENSE
+  s_fee422423eb3da::t_2ad1b6a521f90a 1-21
+README.md
+  s_fee422423eb3da::t_de198b5ddbf498 1-91
+package.json
+  s_fee422423eb3da::t_7a6029ce787acd 1-33
+packaging/peonping-ui.rb.tmpl
+  s_fee422423eb3da::t_9bd79f50204b13 1-48
+src/app.css
+  s_fee422423eb3da::t_6547fc51fba5c2 1-138
+src/app.d.ts
+  s_fee422423eb3da::t_95a9f137821c06 1-12
+src/app.html
+  s_fee422423eb3da::t_4f4def9888ef37 1-13
+src/lib/api.ts
+  s_fee422423eb3da::t_ed21d3de18fe28 1-268
+src/lib/audio.ts
+  s_fee422423eb3da::t_ada73c20ddfb22 1-118
+src/lib/components/HookZone.svelte
+  s_fee422423eb3da::t_c08559ebe75d23 1-159
+src/lib/components/MultiSelect.svelte
+  s_fee422423eb3da::t_6051cb3e6e2a80 1-141
+src/lib/components/PackEditor.svelte
+  s_fee422423eb3da::t_07ed3ef3716a70 1-238
+src/lib/components/PacksManager.svelte
+  s_fee422423eb3da::t_0f8a6de44c1c5f 1-164
+src/lib/components/PlayButton.svelte
+  s_fee422423eb3da::t_12cd28aecdb420 1-31
+src/lib/components/RegistryBrowser.svelte
+  s_fee422423eb3da::t_75fa7e4ac63933 1-213
+src/lib/components/SizeMeter.svelte
+  s_fee422423eb3da::t_4c350068f017e9 1-116
+src/lib/components/SnippetEditor.svelte
+  s_fee422423eb3da::t_839452d8c76cc6 1-215
+src/lib/components/SoundLibrary.svelte
+  s_fee422423eb3da::t_3f25f0314525b6 1-458
+src/lib/components/TtsDialog.svelte
+  s_fee422423eb3da::t_720fa4e68bced9 1-397
+src/lib/components/UploadDialog.svelte
+  s_fee422423eb3da::t_381a46aaab12bf 1-247
+src/lib/components/YouTubeClipDialog.svelte
+  s_fee422423eb3da::t_286014ff486467 1-389
+src/lib/components/YouTubeDialog.svelte
+  s_fee422423eb3da::t_29922bd44cfe00 1-191
+src/lib/server/config.ts
+  s_fee422423eb3da::t_855f07d1dacb2e 1-28
+src/lib/server/elevenlabs.ts
+  s_fee422423eb3da::t_39539ea6431fd2 1-139
+src/lib/server/exec.ts
+  s_fee422423eb3da::t_9d4b58a0d7766d 1-38
+src/lib/server/http.ts
+  s_fee422423eb3da::t_a651915ab02913 1-27
+src/lib/server/library.ts
+  s_fee422423eb3da::t_bce5760f1b020f 1-135
+src/lib/server/manifest.ts
+  s_fee422423eb3da::t_b65e9566dd3989 1-208
+src/lib/server/media.ts
+  s_fee422423eb3da::t_7ecd92bccc1484 1-73
+src/lib/server/packs.ts
+  s_fee422423eb3da::t_df4b69ec8bead7 1-122
+src/lib/server/paths.ts
+  s_fee422423eb3da::t_56b7bac3b66585 1-91
+src/lib/server/peon.ts
+  s_fee422423eb3da::t_d558a46882eb02 1-63
+src/lib/server/registry.ts
+  s_fee422423eb3da::t_e4410bf5a254a4 1-30
+src/lib/server/youtube.ts
+  s_fee422423eb3da::t_b81c228224cb9b 1-142
+src/lib/stores/dnd.svelte.ts
+  s_fee422423eb3da::t_31fb89bc5e7349 1-18
+src/lib/stores/editor.svelte.ts
+  s_fee422423eb3da::t_fe3c2e766ceb96 1-153
+src/lib/stores/player.svelte.ts
+  s_fee422423eb3da::t_bae9e2433186c4 1-34
+src/lib/stores/settings.svelte.ts
+  s_fee422423eb3da::t_13d69e530a9fe7 1-45
+src/lib/types.ts
+  s_fee422423eb3da::t_c5db2e1a071ff1 1-147
+src/lib/util.ts
+  s_fee422423eb3da::t_fe4bbc76abc290 1-13
+src/routes/+layout.svelte
+  s_fee422423eb3da::t_5c1f8871fe6755 1-7
+src/routes/+page.svelte
+  s_fee422423eb3da::t_f2748b86740a6a 1-147
+src/routes/api/config/+server.ts
+  s_fee422423eb3da::t_dd85b1d48b8385 1-19
+src/routes/api/config/volume/+server.ts
+  s_fee422423eb3da::t_7f5b3b8a0f09f1 1-15
+src/routes/api/library/+server.ts
+  s_fee422423eb3da::t_f37417291477e5 1-27
+src/routes/api/library/choose/+server.ts
+  s_fee422423eb3da::t_5c026394f5e766 1-23
+src/routes/api/library/compress/+server.ts
+  s_fee422423eb3da::t_ef759ce440ea5a 1-47
+src/routes/api/library/default/+server.ts
+  s_fee422423eb3da::t_e8d6aa3a0cdcc4 1-13
+src/routes/api/library/edit/+server.ts
+  s_fee422423eb3da::t_c3eb838e1679be 1-68
+src/routes/api/library/file/+server.ts
+  s_fee422423eb3da::t_acd87e7353bfc7 1-21
+src/routes/api/library/folder/+server.ts
+  s_fee422423eb3da::t_d14398eb6e902b 1-16
+src/routes/api/library/reveal/+server.ts
+  s_fee422423eb3da::t_4f2226cd99c1e0 1-21
+src/routes/api/library/save/+server.ts
+  s_fee422423eb3da::t_2afe7cc4e49abd 1-23
+src/routes/api/packs/+server.ts
+  s_fee422423eb3da::t_589930b76e871a 1-34
+src/routes/api/packs/[name]/+server.ts
+  s_fee422423eb3da::t_d40c8c7834bef4 1-42
+src/routes/api/packs/[name]/activate/+server.ts
+  s_fee422423eb3da::t_e91def72606ab4 1-13
+src/routes/api/packs/[name]/sounds/[file]/+server.ts
+  s_fee422423eb3da::t_e04af68ebe1b5d 1-23
+src/routes/api/registry/+server.ts
+  s_fee422423eb3da::t_d2222736ad6daf 1-15
+src/routes/api/registry/[name]/sounds/[file]/+server.ts
+  s_fee422423eb3da::t_50751addd5a084 1-23
+src/routes/api/registry/install/+server.ts
+  s_fee422423eb3da::t_46426b5eb3dccf 1-15
+src/routes/api/sounds/+server.ts
+  s_fee422423eb3da::t_f71141fe2e1fdf 1-11
+src/routes/api/tts/add/+server.ts
+  s_fee422423eb3da::t_b7f4c6acf3b926 1-20
+src/routes/api/tts/generate/+server.ts
+  s_fee422423eb3da::t_cc2808aeb9180e 1-25
+src/routes/api/tts/preview/+server.ts
+  s_fee422423eb3da::t_0750ce541eb33f 1-26
+src/routes/api/tts/shared/+server.ts
+  s_fee422423eb3da::t_c544912687ebd9 1-23
+src/routes/api/tts/voices/+server.ts
+  s_fee422423eb3da::t_63eb514f5dcd46 1-13
+src/routes/api/uploads/+server.ts
+  s_fee422423eb3da::t_68878161c1a58e 1-46
+src/routes/api/youtube/clip-prepared/+server.ts
+  s_fee422423eb3da::t_5b802dcbac7e2d 1-28
+src/routes/api/youtube/clip/+server.ts
+  s_fee422423eb3da::t_8282b8a65069d2 1-27
+src/routes/api/youtube/prepare/+server.ts
+  s_fee422423eb3da::t_95961a0baea2e7 1-20
+src/routes/api/youtube/search/+server.ts
+  s_fee422423eb3da::t_fde2a5713f2cd8 1-13
+src/routes/api/youtube/temp/+server.ts
+  s_fee422423eb3da::t_36488ce3fcab3a 1-20
+svelte.config.js
+  s_fee422423eb3da::t_abb78e538c2b38 1-12
+tsconfig.json
+  s_fee422423eb3da::t_245fb3b03592a5 1-14
+vite.config.ts
+  s_fee422423eb3da::t_6e0d3383c905f8 1-13
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.14",
+  "base_commit_sha": "e138756a313df93c643f7b2f1056f09b055d3aa8",
+  "prompts": {},
+  "sessions": {
+    "s_fee422423eb3da": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "1c31d185-f71e-41dd-8f5d-644d74505f86",
+        "model": "claude-opus-4-8"
+      },
+      "human_author": "gndps <gndps@users.noreply.github.com>"
+    }
+  }
+}
