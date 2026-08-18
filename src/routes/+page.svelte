@@ -7,6 +7,7 @@
 	import PacksManager from '$lib/components/PacksManager.svelte';
 	import RegistryBrowser from '$lib/components/RegistryBrowser.svelte';
 	import { settings } from '$lib/stores/settings.svelte';
+	import { fineHooks } from '$lib/stores/finehooks.svelte';
 
 	let tab = $state<'builder' | 'registry'>('builder');
 	let packs = $state<InstalledPack[]>([]);
@@ -40,6 +41,7 @@
 		settings.load();
 		initLibDir();
 		refresh();
+		fineHooks.load();
 	});
 </script>
 

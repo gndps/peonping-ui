@@ -1,14 +1,26 @@
 <script lang="ts">
-	import type { Category, DraftSound } from '$lib/types';
-	import { CATEGORY_META } from '$lib/types';
+	import type { Category, DraftSound, FineCategory } from '$lib/types';
+	import {
+		CATEGORY_META,
+		FINE_CATEGORY_CONFLICT,
+		FINE_CATEGORY_HOOK,
+		isFineCategory
+	} from '$lib/types';
 	import { editor } from '$lib/stores/editor.svelte';
 	import { dnd } from '$lib/stores/dnd.svelte';
+	import { fineHooks } from '$lib/stores/finehooks.svelte';
 	import PlayButton from './PlayButton.svelte';
 
 	let { cat }: { cat: Category } = $props();
 
 	let over = $state(false);
 	let sounds = $derived(editor.draft.categories[cat]);
+
+	// Fine categories are routed by this app, so each carries its own on/off and
+	// throttle. Core categories are peon-ping's and are configured in peon.
+	let fine = $derived(isFineCategory(cat) ? (cat as FineCategory) : null);
+	let fineOn = $derived(fine ? fineHooks.enabled(fine) : false);
+	let conflict = $derived(fine ? FINE_CATEGORY_CONFLICT[fine] : undefined);
 
 	function onDrop() {
 		over = false;
@@ -52,6 +64,35 @@
 		<code class="muted">{cat}</code>
 	</div>
 	<div class="hint muted">{CATEGORY_META[cat].hint}</div>
+
+	{#if fine}
+		<div class="finebar">
+			<label class="sw" title={fineHooks.active ? '' : 'Enable the fine-hook router first'}>
+				<input
+					type="checkbox"
+					checked={fineOn}
+					disabled={fineHooks.busy}
+					onchange={(e) => fineHooks.toggleCategory(fine, e.currentTarget.checked)}
+				/>
+				<span>{fineOn ? 'Routed' : 'Off'}</span>
+			</label>
+			<code class="muted ev">{FINE_CATEGORY_HOOK[fine]}</code>
+			<label class="gap muted" title="Minimum seconds between two plays of this sound">
+				≥
+				<input
+					type="number"
+					min="0"
+					step="1"
+					value={fineHooks.minGap(fine)}
+					disabled={fineHooks.busy}
+					onchange={(e) => fineHooks.setMinGap(fine, Number(e.currentTarget.value))}
+				/>s
+			</label>
+		</div>
+		{#if fineOn && conflict}
+			<div class="conflict muted">{conflict}</div>
+		{/if}
+	{/if}
 
 	{#if sounds.length === 0}
 		<div class="drop muted">Drag sounds here</div>
@@ -118,6 +159,45 @@
 	.hint {
 		font-size: 11px;
 		margin-top: -2px;
+	}
+	.finebar {
+		display: flex;
+		align-items: center;
+		gap: 8px;
+		flex-wrap: wrap;
+		font-size: 11px;
+		padding: 4px 0 2px;
+		border-top: 1px dashed var(--border);
+	}
+	.finebar .sw {
+		display: flex;
+		align-items: center;
+		gap: 4px;
+		cursor: pointer;
+	}
+	.finebar .ev {
+		flex: 1;
+		text-align: right;
+		font-size: 10px;
+		overflow: hidden;
+		text-overflow: ellipsis;
+		white-space: nowrap;
+	}
+	.finebar .gap {
+		display: flex;
+		align-items: center;
+		gap: 2px;
+	}
+	.finebar .gap input {
+		width: 46px;
+		padding: 2px 4px;
+		font-size: 11px;
+	}
+	.conflict {
+		font-size: 10px;
+		line-height: 1.35;
+		color: var(--accent);
+		opacity: 0.85;
 	}
 	.drop {
 		border: 1px dashed var(--border);

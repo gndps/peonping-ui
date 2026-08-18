@@ -11,8 +11,10 @@ build here are 100% compatible with peon-ping.
 
 - **Browse** all installed packs and every sound in them (grouped, filterable, searchable).
 - **Audition** any sound in the browser before using it.
-- **Mix & match** — drag sounds from the library sidebar onto any of the 7 hooks; multiple
-  sounds per hook are supported (peon picks one at random per event).
+- **Mix & match** — drag sounds from the library sidebar onto any hook; multiple
+  sounds per hook are supported (one is picked at random per event).
+- **Fine-grained hooks** — 10 extra events beyond peon's 7, so "a subagent finished" and
+  "the whole turn finished" can sound different. See below.
 - **Upload & trim** your own clips (waveform view, trim region, normalize, auto-resample to
   stay under the 1 MB/file CESP limit).
 - **Save / Save As / New** — Save overwrites a pack this UI created; Save As always creates a
@@ -23,6 +25,56 @@ build here are 100% compatible with peon-ping.
 - **Manage** local packs — set active, edit, delete, adjust global volume, and start a fresh
   pack with **＋ New pack** (prompts to save first if the editor has unsaved changes).
 - **Registry** — browse the 100+ online packs (filter by language/tier, preview, install).
+
+### Fine-grained hooks
+
+peon-ping routes **every** agent hook into its seven CESP categories, so `Stop` (the whole
+turn finished), `SubagentStop` (one `Task` subagent finished) and idle-prompt notifications
+all come out as `task.complete`. With a few parallel subagents that one sound fires
+constantly and stops meaning "your turn is done".
+
+The **Fine-grained hooks** section of the editor adds ten more categories, each driven by a
+single Claude Code hook:
+
+| Category | Claude Code hook |
+| --- | --- |
+| `prompt.submit` | `UserPromptSubmit` |
+| `subagent.start` | `SubagentStart` |
+| `subagent.complete` | `SubagentStop` |
+| `tool.bash` | `PostToolUse` · Bash |
+| `tool.edit` | `PostToolUse` · Edit/Write/MultiEdit/NotebookEdit |
+| `tool.web` | `PostToolUse` · WebFetch/WebSearch |
+| `tool.plan` | `PostToolUse` · ExitPlanMode |
+| `todo.complete` | `TaskCompleted` |
+| `context.compacted` | `SessionStart` · `source=compact` |
+| `session.end` | `SessionEnd` |
+
+**How it works.** peon.sh's category list is hard-coded, so these can't be added to peon
+itself from here. Instead, **Install router** writes a small companion script to
+`~/.peonping/hooks/peonping-router.sh` and registers it in `~/.claude/settings.json`
+alongside peon's own entries (backing the file up to `settings.json.peonping-ui.bak` the
+first time). The router:
+
+- plays from the **same pack** — the extra categories live in the same `openpeon.json`, and
+  peon ignores manifest categories it doesn't recognise, so packs stay CESP-valid;
+- reuses peon's player, volume and per-sound disables, and stays silent whenever peon is
+  disabled or `peon pause`d;
+- registers only for the events you actually mapped, with the tool matcher narrowed to the
+  enabled families;
+- throttles per category (`≥ N s`), so a busy `tool.bash` mapping can't machine-gun;
+- ignores tool events fired *inside* a subagent by default.
+
+`subagent.complete` is the one event peon also claims. Enabling it sets peon's
+`suppress_subagent_complete`, so peon stops sounding `SubagentStop` — after which
+**`task.complete` means the main agent finished the whole turn**. Turning the category off
+again, or **Disable**, hands it straight back and removes every hook entry.
+
+Debug a hook that seems not to fire:
+
+```bash
+echo '{"hook_event_name":"SubagentStop"}' \
+  | PEONPING_ROUTER_DRYRUN=1 ~/.peonping/hooks/peonping-router.sh
+```
 
 ### Local snippet library
 - A **plain folder** on your machine. Defaults to `~/.peonping/local_lib` (created
@@ -49,7 +101,7 @@ build here are 100% compatible with peon-ping.
 
 - Node 18+ and a working `peon-ping` install at `~/.claude/hooks/peon-ping/`
   (override with `CLAUDE_CONFIG_DIR` or `CLAUDE_PEON_DIR`).
-- `python3` and `bash` on PATH (used by the `peon` CLI).
+- `python3` and `bash` on PATH (used by the `peon` CLI and the fine-hook router).
 - `yt-dlp` and `ffmpeg`/`ffprobe` on PATH (YouTube clipping, trim, compress).
 - macOS for the native folder picker and "Reveal in Finder" (`osascript`/`open`).
 - An ElevenLabs API key (entered in the app) for the TTS features.

@@ -1,7 +1,14 @@
 // Shared CESP v1.0 + app types (used by both server and client).
 
-/** The seven peon-ping event categories, in canonical display order. */
-export const CATEGORIES = [
+/**
+ * The seven *core* peon-ping event categories, in canonical display order.
+ *
+ * These are the only categories peon.sh knows about — its router collapses every
+ * incoming agent hook into one of them, which is why e.g. `Stop` (main agent done),
+ * `SubagentStop` (a Task subagent done) and an idle-prompt Notification all land on
+ * `task.complete`. See FINE_CATEGORIES for the finer split this app adds on top.
+ */
+export const CORE_CATEGORIES = [
 	'session.start',
 	'task.acknowledge',
 	'task.complete',
@@ -11,7 +18,43 @@ export const CATEGORIES = [
 	'user.spam'
 ] as const;
 
-export type Category = (typeof CATEGORIES)[number];
+/** Back-compat alias — `CATEGORIES` has always meant "the peon-ping seven". */
+export const CATEGORIES = CORE_CATEGORIES;
+
+export type CoreCategory = (typeof CORE_CATEGORIES)[number];
+
+/**
+ * Fine-grained categories routed by *this app's* hook router, not by peon.sh.
+ *
+ * peon.sh ignores manifest categories it does not recognise, so these live in the
+ * same `openpeon.json` alongside the core seven and packs stay CESP-loadable. The
+ * router (`hooks/peonping-router.sh`, installed into ~/.peonping/hooks) registers
+ * itself on the specific Claude Code hooks below and plays through peon's own
+ * player, honouring peon's volume / enabled / pause state.
+ */
+export const FINE_CATEGORIES = [
+	'prompt.submit',
+	'subagent.start',
+	'subagent.complete',
+	'tool.bash',
+	'tool.edit',
+	'tool.web',
+	'tool.plan',
+	'todo.complete',
+	'context.compacted',
+	'session.end'
+] as const;
+
+export type FineCategory = (typeof FINE_CATEGORIES)[number];
+
+/** Every category the editor can hold sounds for. */
+export const ALL_CATEGORIES = [...CORE_CATEGORIES, ...FINE_CATEGORIES] as const;
+
+export type Category = CoreCategory | FineCategory;
+
+export function isFineCategory(c: string): c is FineCategory {
+	return (FINE_CATEGORIES as readonly string[]).includes(c);
+}
 
 /** Human-friendly labels + descriptions for each hook. */
 export const CATEGORY_META: Record<Category, { label: string; hint: string }> = {
@@ -21,8 +64,85 @@ export const CATEGORY_META: Record<Category, { label: string; hint: string }> = 
 	'task.error': { label: 'Task error', hint: 'Failure / error' },
 	'input.required': { label: 'Input required', hint: 'Needs your input / a question' },
 	'resource.limit': { label: 'Resource limit', hint: 'Rate / token / quota limit' },
-	'user.spam': { label: 'User spam', hint: 'You are pinging too fast (annoyed lines)' }
+	'user.spam': { label: 'User spam', hint: 'You are pinging too fast (annoyed lines)' },
+
+	'prompt.submit': { label: 'Prompt sent', hint: 'You submitted a prompt' },
+	'subagent.start': { label: 'Subagent started', hint: 'A Task subagent was spawned' },
+	'subagent.complete': { label: 'Subagent finished', hint: 'One subagent done — not the whole turn' },
+	'tool.bash': { label: 'Shell command done', hint: 'A Bash tool call finished' },
+	'tool.edit': { label: 'File edited', hint: 'Edit / Write / NotebookEdit finished' },
+	'tool.web': { label: 'Web lookup done', hint: 'WebFetch / WebSearch finished' },
+	'tool.plan': { label: 'Plan ready', hint: 'Agent exited plan mode with a plan' },
+	'todo.complete': { label: 'Todo completed', hint: 'A checklist item was marked done' },
+	'context.compacted': { label: 'Context compacted', hint: 'Compaction finished, session resumed' },
+	'session.end': { label: 'Session ended', hint: 'The session closed' }
 };
+
+/** Which Claude Code hook each fine category is driven by (shown in the UI). */
+export const FINE_CATEGORY_HOOK: Record<FineCategory, string> = {
+	'prompt.submit': 'UserPromptSubmit',
+	'subagent.start': 'SubagentStart',
+	'subagent.complete': 'SubagentStop',
+	'tool.bash': 'PostToolUse · Bash',
+	'tool.edit': 'PostToolUse · Edit|Write|NotebookEdit',
+	'tool.web': 'PostToolUse · WebFetch|WebSearch',
+	'tool.plan': 'PostToolUse · ExitPlanMode',
+	'todo.complete': 'TaskCompleted',
+	'context.compacted': 'SessionStart · source=compact',
+	'session.end': 'SessionEnd'
+};
+
+/**
+ * Fine categories that peon-ping would otherwise also sound, and the peon-side
+ * change the installer makes to hand the event over cleanly (no double-fire).
+ */
+export const FINE_CATEGORY_CONFLICT: Partial<Record<FineCategory, string>> = {
+	'subagent.complete':
+		'peon-ping also fires task.complete on SubagentStop. Installing sets peon’s suppress_subagent_complete so only this hook sounds.',
+	'prompt.submit':
+		'Overlaps peon-ping’s task.acknowledge category. Turn that one off in peon if you map a sound here.'
+};
+
+/** Default per-category minimum gap in seconds (throttle) for the router. */
+export const FINE_DEFAULT_MIN_GAP: Record<FineCategory, number> = {
+	'prompt.submit': 0,
+	'subagent.start': 0,
+	'subagent.complete': 0,
+	'tool.bash': 5,
+	'tool.edit': 5,
+	'tool.web': 5,
+	'tool.plan': 0,
+	'todo.complete': 0,
+	'context.compacted': 0,
+	'session.end': 0
+};
+
+/** Router settings persisted at ~/.peonping/fine-hooks.json. */
+export interface FineHooksConfig {
+	version: 1;
+	enabled: boolean;
+	/** null = inherit peon-ping's volume. */
+	volume: number | null;
+	/** Drop tool.* events that fired inside a subagent (payload carries agent_id). */
+	skipInsideSubagent: boolean;
+	categories: Record<string, boolean>;
+	minGapSeconds: Record<string, number>;
+}
+
+export interface FineHooksStatus {
+	/** router script present on disk */
+	installed: boolean;
+	/** hook entries present in ~/.claude/settings.json */
+	registered: boolean;
+	routerPath: string;
+	settingsPath: string;
+	configPath: string;
+	config: FineHooksConfig;
+	/** peon's suppress_subagent_complete — true means peon stays silent on SubagentStop */
+	suppressSubagentComplete: boolean;
+	/** peon's own category toggles, for conflict display */
+	peonCategories: Record<string, boolean>;
+}
 
 /** CESP limits. */
 export const MAX_FILE_BYTES = 1_000_000; // 1 MB
@@ -142,6 +262,6 @@ export interface RegistryPack {
 
 export function emptyCategories(): Record<Category, DraftSound[]> {
 	const o = {} as Record<Category, DraftSound[]>;
-	for (const c of CATEGORIES) o[c] = [];
+	for (const c of ALL_CATEGORIES) o[c] = [];
 	return o;
 }

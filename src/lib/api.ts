@@ -1,5 +1,5 @@
 // Thin client-side fetch helpers.
-import type { InstalledPack, LibrarySound, RegistryPack } from './types';
+import type { FineHooksStatus, InstalledPack, LibrarySound, RegistryPack } from './types';
 import { settings } from './stores/settings.svelte';
 
 export interface LibSnippet {
@@ -49,6 +49,20 @@ export const api = {
 	},
 	async sounds(): Promise<LibrarySound[]> {
 		return (await jsonOrThrow(await fetch('/api/sounds'))).sounds;
+	},
+	async fineHooks(): Promise<FineHooksStatus> {
+		return (await jsonOrThrow(await fetch('/api/fine-hooks'))).status;
+	},
+	async setFineHooks(body: unknown): Promise<FineHooksStatus> {
+		return (
+			await jsonOrThrow(
+				await fetch('/api/fine-hooks', {
+					method: 'POST',
+					headers: { 'content-type': 'application/json' },
+					body: JSON.stringify(body)
+				})
+			)
+		).status;
 	},
 	async savePack(body: unknown): Promise<{ name: string; warnings?: unknown[] }> {
 		return jsonOrThrow(

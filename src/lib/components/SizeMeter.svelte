@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { MAX_PACK_BYTES, MAX_FILE_BYTES, CATEGORIES } from '$lib/types';
+	import { MAX_PACK_BYTES, MAX_FILE_BYTES, ALL_CATEGORIES, CORE_CATEGORIES } from '$lib/types';
 	import { editor } from '$lib/stores/editor.svelte';
 	import { fmtBytes } from '$lib/util';
 
@@ -21,7 +21,7 @@
 		if (!d.display_name.trim()) e.push('Display name is required.');
 		if (!SEMVER_RE.test(d.version)) e.push('Version must be semver (e.g. 1.0.0).');
 		if (count === 0) e.push('Add at least one sound.');
-		for (const c of CATEGORIES)
+		for (const c of ALL_CATEGORIES)
 			for (const s of d.categories[c])
 				if ((s.sizeBytes ?? s.upload?.sizeBytes ?? 0) > MAX_FILE_BYTES)
 					e.push(`"${s.label}" exceeds 1 MB — trim it.`);
@@ -31,7 +31,7 @@
 
 	let warnings = $derived.by(() => {
 		const w: string[] = [];
-		const empty = CATEGORIES.filter((c) => editor.draft.categories[c].length === 0);
+		const empty = CORE_CATEGORIES.filter((c) => editor.draft.categories[c].length === 0);
 		if (empty.length) w.push(`${empty.length} hook(s) have no sound (they'll be silent).`);
 		return w;
 	});

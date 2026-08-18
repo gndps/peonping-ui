@@ -1,6 +1,6 @@
 // Shared editor state (Svelte 5 runes). Holds the working draft pack.
 import {
-	CATEGORIES,
+	ALL_CATEGORIES,
 	emptyCategories,
 	type Category,
 	type DraftPack,
@@ -42,7 +42,7 @@ class Editor {
 	/** Load an installed pack into the editor as a draft (sounds become references). */
 	loadPack(p: InstalledPack) {
 		const categories = emptyCategories();
-		for (const cat of CATEGORIES) {
+		for (const cat of ALL_CATEGORIES) {
 			const sounds = p.manifest.categories?.[cat]?.sounds ?? [];
 			categories[cat] = sounds.map((s) => {
 				const base = s.file.split('/').pop() ?? s.file;
@@ -106,7 +106,7 @@ class Editor {
 		// dedupe by sha256/url so shared sounds count once
 		const seen = new Set<string>();
 		let total = 0;
-		for (const cat of CATEGORIES) {
+		for (const cat of ALL_CATEGORIES) {
 			for (const s of this.draft.categories[cat]) {
 				const key = s.source?.sha256 || s.libRef?.sha256 || s.upload?.sha256 || s.url;
 				if (seen.has(key)) continue;
@@ -118,13 +118,13 @@ class Editor {
 	}
 
 	soundCount(): number {
-		return CATEGORIES.reduce((n, c) => n + this.draft.categories[c].length, 0);
+		return ALL_CATEGORIES.reduce((n, c) => n + this.draft.categories[c].length, 0);
 	}
 
 	/** Serialize to the API BuildInput shape. */
 	toBuildInput() {
 		const categories: Record<string, { label: string; source?: unknown; upload?: unknown }[]> = {};
-		for (const cat of CATEGORIES) {
+		for (const cat of ALL_CATEGORIES) {
 			const list = this.draft.categories[cat];
 			if (!list.length) continue;
 			categories[cat] = list.map((s) => ({

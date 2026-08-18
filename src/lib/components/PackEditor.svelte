@@ -1,8 +1,10 @@
 <script lang="ts">
-	import { CATEGORIES } from '$lib/types';
+	import { CORE_CATEGORIES, FINE_CATEGORIES } from '$lib/types';
 	import { editor } from '$lib/stores/editor.svelte';
 	import { api } from '$lib/api';
+	import { fineHooks } from '$lib/stores/finehooks.svelte';
 	import HookZone from './HookZone.svelte';
+	import FineHooksBar from './FineHooksBar.svelte';
 	import SizeMeter from './SizeMeter.svelte';
 	import UploadDialog from './UploadDialog.svelte';
 
@@ -160,10 +162,27 @@
 		{/if}
 	</div>
 
-	<div class="zones">
-		{#each CATEGORIES as cat (cat)}
-			<HookZone {cat} />
-		{/each}
+	<div class="scroll">
+		<div class="secthead">
+			<span>peon-ping hooks</span>
+			<span class="muted">the seven CESP categories peon routes itself</span>
+		</div>
+		<div class="zones">
+			{#each CORE_CATEGORIES as cat (cat)}
+				<HookZone {cat} />
+			{/each}
+		</div>
+
+		<div class="secthead">
+			<span>Fine-grained hooks</span>
+			<span class="muted">one Claude Code event each — routed by PeonPing UI</span>
+		</div>
+		<FineHooksBar />
+		<div class="zones" class:dim={!fineHooks.active}>
+			{#each FINE_CATEGORIES as cat (cat)}
+				<HookZone {cat} />
+			{/each}
+		</div>
 	</div>
 </div>
 
@@ -216,15 +235,41 @@
 	.meta-grid .wide {
 		grid-column: span 3;
 	}
-	.zones {
-		display: grid;
-		grid-template-columns: repeat(2, 1fr);
-		gap: 10px;
+	.scroll {
 		overflow-y: auto;
 		flex: 1;
 		min-height: 0;
 		padding-right: 2px;
+		display: flex;
+		flex-direction: column;
+		gap: 10px;
+	}
+	.zones {
+		display: grid;
+		grid-template-columns: repeat(2, 1fr);
+		gap: 10px;
 		align-content: start;
+	}
+	.zones.dim {
+		opacity: 0.55;
+	}
+	.secthead {
+		display: flex;
+		align-items: baseline;
+		gap: 8px;
+		font-size: 12px;
+		font-weight: 600;
+		letter-spacing: 0.02em;
+		text-transform: uppercase;
+		padding-top: 4px;
+		border-bottom: 1px solid var(--border);
+		padding-bottom: 5px;
+	}
+	.secthead .muted {
+		font-weight: 400;
+		text-transform: none;
+		letter-spacing: 0;
+		font-size: 11px;
 	}
 	.msg.err {
 		color: var(--danger);

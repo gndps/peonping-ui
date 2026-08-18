@@ -1,6 +1,6 @@
 <script lang="ts">
 	import { onDestroy } from 'svelte';
-	import { CATEGORIES, CATEGORY_META, type Category, MAX_FILE_BYTES } from '$lib/types';
+	import { ALL_CATEGORIES, CATEGORY_META, type Category, MAX_FILE_BYTES } from '$lib/types';
 	import { editor, uid } from '$lib/stores/editor.svelte';
 	import { exportRegionWav } from '$lib/audio';
 	import { api } from '$lib/api';
@@ -158,7 +158,7 @@
 					<label
 						>Hook
 						<select bind:value={category}>
-							{#each CATEGORIES as c (c)}
+							{#each ALL_CATEGORIES as c (c)}
 								<option value={c}>{CATEGORY_META[c].label}</option>
 							{/each}
 						</select>

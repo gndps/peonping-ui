@@ -5,7 +5,7 @@ import { existsSync } from 'node:fs';
 import { join, basename, extname } from 'node:path';
 import { tmpdir } from 'node:os';
 import {
-	CATEGORIES,
+	ALL_CATEGORIES,
 	MAX_FILE_BYTES,
 	MAX_PACK_BYTES,
 	AUDIO_EXTS,
@@ -96,7 +96,7 @@ export function validateMeta(input: BuildInput): ValidationIssue[] {
 	if (!SEMVER_RE.test(input.version)) {
 		issues.push({ level: 'error', message: `Version "${input.version}" must be semver (e.g. 1.0.0).` });
 	}
-	const total = CATEGORIES.reduce((n, c) => n + (input.categories[c]?.length ?? 0), 0);
+	const total = ALL_CATEGORIES.reduce((n, c) => n + (input.categories[c]?.length ?? 0), 0);
 	if (total === 0) {
 		issues.push({ level: 'error', message: 'Add at least one sound to at least one hook.' });
 	}
@@ -127,7 +127,7 @@ export async function buildAndInstall(input: BuildInput): Promise<{ name: string
 
 		const categories: CespManifest['categories'] = {};
 
-		for (const cat of CATEGORIES) {
+		for (const cat of ALL_CATEGORIES) {
 			const list = input.categories[cat];
 			if (!list || list.length === 0) continue;
 			const sounds: CespSound[] = [];

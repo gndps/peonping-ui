@@ -4,8 +4,26 @@ import { join } from 'node:path';
 import { existsSync, mkdirSync } from 'node:fs';
 
 /** ~/.claude (or $CLAUDE_CONFIG_DIR) */
-function claudeConfigDir(): string {
+export function claudeConfigDir(): string {
 	return process.env.CLAUDE_CONFIG_DIR || join(homedir(), '.claude');
+}
+
+/** The user-scope Claude Code settings file the fine-hook router registers itself in. */
+export function claudeSettingsPath(): string {
+	return join(claudeConfigDir(), 'settings.json');
+}
+
+/** This app's own home dir (router script, fine-hook config, default snippet library). */
+export function peonpingHome(): string {
+	return process.env.PEONPING_HOME || join(homedir(), '.peonping');
+}
+
+export function routerScriptPath(): string {
+	return join(peonpingHome(), 'hooks', 'peonping-router.sh');
+}
+
+export function fineHooksConfigPath(): string {
+	return join(peonpingHome(), 'fine-hooks.json');
 }
 
 /** The peon-ping install/home directory. */

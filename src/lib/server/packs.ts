@@ -6,7 +6,7 @@ import { packsDir, packDir } from './paths';
 import { activePackName } from './config';
 import { isAuthored } from './manifest';
 import type { CespManifest, InstalledPack, LibrarySound, Category } from '$lib/types';
-import { CATEGORIES } from '$lib/types';
+import { ALL_CATEGORIES } from '$lib/types';
 
 async function readManifest(name: string): Promise<CespManifest | null> {
 	for (const fn of ['openpeon.json', 'manifest.json']) {
@@ -62,7 +62,7 @@ export async function listInstalledPacks(): Promise<InstalledPack[]> {
 	for (const name of names) {
 		const manifest = await readManifest(name);
 		if (!manifest) continue;
-		const soundCount = CATEGORIES.reduce(
+		const soundCount = ALL_CATEGORIES.reduce(
 			(n, c) => n + (manifest.categories?.[c]?.sounds?.length ?? 0),
 			0
 		);
@@ -89,7 +89,7 @@ export async function buildLibrary(): Promise<LibrarySound[]> {
 	const seen = new Set<string>();
 	const out: LibrarySound[] = [];
 	for (const p of packs) {
-		for (const cat of CATEGORIES) {
+		for (const cat of ALL_CATEGORIES) {
 			const sounds = p.manifest.categories?.[cat as Category]?.sounds ?? [];
 			for (const s of sounds) {
 				const id = `${p.name}:${s.file}`;
