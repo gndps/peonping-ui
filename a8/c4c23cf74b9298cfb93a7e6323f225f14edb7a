@@ -1,0 +1,16 @@
+package-lock.json
+  h_83f5b0b442268d 3,9
+package.json
+  h_83f5b0b442268d 3,9-15
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.22",
+  "base_commit_sha": "a8c4c23cf74b9298cfb93a7e6323f225f14edb7a",
+  "prompts": {},
+  "humans": {
+    "h_83f5b0b442268d": {
+      "author": "gndps <gndp@live.com>"
+    }
+  }
+}
