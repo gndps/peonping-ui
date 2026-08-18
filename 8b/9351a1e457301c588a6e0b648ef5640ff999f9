@@ -1,0 +1,53 @@
+README.md
+  s_2d42c38d813b90::t_60b745fadbdc34 14-17,29-78,104
+hooks/peonping-router.sh
+  s_2d42c38d813b90::t_35ef427e4b7e54 1-263
+package-lock.json
+  s_2d42c38d813b90::t_79e4e339ffbc9f 10,16-18
+src/lib/api.ts
+  s_2d42c38d813b90::t_9cec52f8463d43 2,53-66
+src/lib/components/FineHooksBar.svelte
+  s_2d42c38d813b90::t_691c1b42a812eb 1-149
+src/lib/components/HookZone.svelte
+  s_2d42c38d813b90::t_616abce29dfdbc 2-8,11,19-24,68-96,163-201
+src/lib/components/PackEditor.svelte
+  s_2d42c38d813b90::t_0e845f34d9a61f 2,5,7,165-185,238,243-250,253-273
+src/lib/components/SizeMeter.svelte
+  s_2d42c38d813b90::t_d59a0d62900d6e 2,24,34
+src/lib/components/UploadDialog.svelte
+  s_2d42c38d813b90::t_dced6aed88b865 3,161
+src/lib/server/finehooks.ts
+  s_2d42c38d813b90::t_fbf1fcb8b3ec71 1-252
+src/lib/server/manifest.ts
+  s_2d42c38d813b90::t_fd5f64705f173b 8,99,130
+src/lib/server/packs.ts
+  s_2d42c38d813b90::t_165df24e280ef3 9,65,92
+src/lib/server/paths.ts
+  s_2d42c38d813b90::t_a89a8d595496c1 7,11-28
+src/lib/stores/editor.svelte.ts
+  s_2d42c38d813b90::t_96e69f7916cd2d 3,45,109,121,127
+src/lib/stores/finehooks.svelte.ts
+  s_2d42c38d813b90::t_15e1caaed466bf 1-76
+src/lib/types.ts
+  s_2d42c38d813b90::t_478cfb4f6d4dfa 3-11,21-57,67-78,81-146,265
+src/routes/+page.svelte
+  s_2d42c38d813b90::t_d9228ec72d94eb 10,44
+src/routes/api/fine-hooks/+server.ts
+  s_2d42c38d813b90::t_7d38679436d98f 1-25
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.22",
+  "base_commit_sha": "8b9351a1e457301c588a6e0b648ef5640ff999f9",
+  "prompts": {},
+  "sessions": {
+    "s_2d42c38d813b90": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "s_2d42c38d813b90",
+        "model": "unknown"
+      },
+      "human_author": "gndps <gndp@live.com>"
+    }
+  }
+}
